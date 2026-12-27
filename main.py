@@ -37,6 +37,10 @@ def check_line(line: str) -> None:
     # The bargain and its specific picture must both survive edits.
     for part in ("Give me ten", "skip the part", "holding one sock"):
         assert part in line, f"missing required part: {part}"
+    # Plain ASCII only: no smart quotes or hidden unicode that could
+    # render differently for the judges than it reads here.
+    assert line.isascii(), "entry must be plain ASCII"
+    assert line.count(".") == 2, "entry keeps its two-sentence beat"
 
 
 def main() -> None:
